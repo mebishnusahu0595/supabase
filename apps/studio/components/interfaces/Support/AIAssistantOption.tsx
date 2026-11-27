@@ -1,10 +1,11 @@
+import { Link } from '@tanstack/react-router'
 import { MessageSquareIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { AiIconAnimation, Button } from 'ui'
 
 import { NO_ORG_MARKER, NO_PROJECT_MARKER } from './SupportForm.utils'
+import { splitInternalUrl } from '@/lib/internal-url'
 import { useTrack } from '@/lib/telemetry/track'
 
 interface AIAssistantOptionProps {
@@ -70,7 +71,7 @@ export const AIAssistantOption = ({
                     Ask the Assistant
                   </Button>
                 ) : (
-                  <Link href={aiLink} onClick={onAiAssistantClicked}>
+                  <Link {...splitInternalUrl(aiLink)} onClick={onAiAssistantClicked}>
                     <Button size="tiny" icon={<AiIconAnimation size={14} />}>
                       Ask the Assistant
                     </Button>

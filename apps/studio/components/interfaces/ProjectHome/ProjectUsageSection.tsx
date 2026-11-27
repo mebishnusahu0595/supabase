@@ -1,7 +1,6 @@
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { LOCAL_STORAGE_KEYS, useParams } from 'common'
 import dayjs from 'dayjs'
-import Link from 'next/link'
 import { useMemo } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, Loading, WarningIcon } from 'ui'
 import { ChartEmptyState } from 'ui-patterns/Chart'
@@ -23,6 +22,7 @@ import { useCheckEntitlements } from '@/hooks/misc/useCheckEntitlements'
 import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { useLocalStorageQuery } from '@/hooks/misc/useLocalStorage'
 import { useSelectedOrganizationQuery } from '@/hooks/misc/useSelectedOrganization'
+import { splitInternalUrl } from '@/lib/internal-url'
 import { navigateToUrl } from '@/lib/navigation'
 import { useTrack } from '@/lib/telemetry/track'
 
@@ -244,7 +244,7 @@ export const ProjectUsageSection = () => {
                   <CardTitle className="text-xs font-mono uppercase text-foreground-light">
                     {s.href ? (
                       <Link
-                        href={s.href}
+                        {...splitInternalUrl(s.href)}
                         onClick={() => {
                           track('home_project_usage_service_clicked', {
                             service_type: s.key,

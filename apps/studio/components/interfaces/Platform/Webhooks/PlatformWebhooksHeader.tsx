@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@tanstack/react-router'
 import { ReactNode } from 'react'
 import {
   Badge,
@@ -20,6 +20,7 @@ import {
 
 import { DocsButton } from '@/components/ui/DocsButton'
 import { FeaturePreviewBadge } from '@/components/ui/FeaturePreviewBadge'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 interface PlatformWebhooksHeaderProps {
   hasSelectedEndpoint: boolean
@@ -49,7 +50,7 @@ export const PlatformWebhooksHeader = ({
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link href={webhooksHref}>{scopeLabel}</Link>
+                <Link {...splitInternalUrl(webhooksHref)}>{scopeLabel}</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />

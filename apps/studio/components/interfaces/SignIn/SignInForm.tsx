@@ -2,10 +2,9 @@ import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { AuthError } from '@supabase/supabase-js'
 import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { useAuthError } from 'common'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { toast } from 'sonner'
@@ -21,6 +20,7 @@ import { getMfaAuthenticatorAssuranceLevel } from '@/data/profile/mfa-authentica
 import { useLastSignIn } from '@/hooks/misc/useLastSignIn'
 import { captureCriticalError } from '@/lib/error-reporting'
 import { auth, buildPathWithParams, getReturnToPath } from '@/lib/gotrue'
+import { splitInternalUrl } from '@/lib/internal-url'
 import { navigateToUrl } from '@/lib/navigation'
 import { classifyApiError, classifyValidationError } from '@/lib/telemetry/funnel-errors'
 import { useTrack } from '@/lib/telemetry/track'
@@ -199,7 +199,7 @@ export const SignInForm = () => {
 
           {/* positioned using absolute instead of labelOptional prop so tabbing between inputs works smoothly */}
           <Link
-            href={forgotPasswordUrl}
+            {...splitInternalUrl(forgotPasswordUrl)}
             className="absolute top-0 right-0 text-sm text-foreground-lighter"
           >
             Forgot password?

@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { AlertTriangleIcon, BarChart2Icon } from 'lucide-react'
-import Link from 'next/link'
 import { useMemo } from 'react'
 import { Button, cn, Tooltip, TooltipContent, TooltipTrigger } from 'ui'
 import { ShimmeringLoader } from 'ui-patterns/ShimmeringLoader'
@@ -20,6 +20,7 @@ import type { OrgSubscription } from '@/data/subscriptions/types'
 import type { OrgMetricsUsage, OrgUsageResponse } from '@/data/usage/org-usage-query'
 import { USAGE_APPROACHING_THRESHOLD } from '@/lib/constants'
 import type { StudioError } from '@/lib/errors/studio-errors'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export interface AttributeUsageProps {
   slug: string
@@ -263,7 +264,7 @@ const AttributeUsage = ({
                     </div>
 
                     <Button variant="primary" asChild>
-                      <Link href={upgradeUrl}>Upgrade plan</Link>
+                      <Link {...splitInternalUrl(upgradeUrl)}>Upgrade plan</Link>
                     </Button>
                   </div>
                 </Panel.Content>

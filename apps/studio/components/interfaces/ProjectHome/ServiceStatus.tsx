@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
 import dayjs from 'dayjs'
 import {
@@ -8,7 +9,6 @@ import {
   Loader2Icon,
   MinusCircleIcon,
 } from 'lucide-react'
-import Link from 'next/link'
 import { cn, HoverCard, HoverCardContent, HoverCardTrigger, InfoIcon } from 'ui'
 
 import { useUnifiedLogsPreview } from '../App/FeaturePreview/FeaturePreviewContext'
@@ -25,6 +25,7 @@ import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
 import { DOCS_URL } from '@/lib/constants'
 import { useGrant } from '@/lib/grants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const SERVICE_STATUS_THRESHOLD = 5 // minutes
 
@@ -392,7 +393,7 @@ export const ServiceStatus = () => {
 
           return (
             <Link
-              href={`/project/${ref}${service.logsUrl}`}
+              {...splitInternalUrl(`/project/${ref}${service.logsUrl}`)}
               key={service.name}
               className={cn(SERVICE_ROW_CLASS, 'transition group relative hover:bg-surface-300')}
             >
