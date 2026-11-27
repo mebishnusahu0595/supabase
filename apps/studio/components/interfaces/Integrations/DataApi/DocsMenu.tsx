@@ -1,7 +1,8 @@
-import Link from 'next/link'
+import { Link } from '@tanstack/react-router'
 import { cn } from 'ui'
 
 import { ProductMenuGroup } from '@/components/ui/ProductMenu/ProductMenu.types'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export const DocsMenu = ({
   menu,
@@ -67,7 +68,7 @@ export const DocsMenu = ({
               return (
                 <Link
                   key={item.key}
-                  href={item.url}
+                  {...splitInternalUrl(item.url)}
                   className="block"
                   aria-current={isActive ? 'page' : undefined}
                 >

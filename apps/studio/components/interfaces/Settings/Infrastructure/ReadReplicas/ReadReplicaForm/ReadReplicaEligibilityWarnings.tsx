@@ -1,6 +1,6 @@
 import { SupportCategories } from '@supabase/shared-types/out/constants'
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
-import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Button } from 'ui'
@@ -24,6 +24,7 @@ import { READ_REPLICAS_MAX_COUNT } from '@/data/read-replicas/replicas-query'
 import { useSelectedOrganizationQuery } from '@/hooks/misc/useSelectedOrganization'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
 import { DOCS_URL } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 type Blocker = { key: string; title: string; body: ReactNode }
 
@@ -115,7 +116,9 @@ export const ReadReplicaEligibilityWarnings = ({
         <>
           <p>Please resolve all outstanding invoices first before deploying a new read replica.</p>
           <Button asChild className="mt-2">
-            <Link href={`/org/${org?.slug}/billing#invoices`}>View invoices</Link>
+            <Link to="/org/$slug/billing" params={{ slug: org?.slug ?? '_' }} hash="invoices">
+              View invoices
+            </Link>
           </Button>
         </>
       ),
@@ -204,7 +207,7 @@ export const ReadReplicaEligibilityWarnings = ({
             upgraded Postgres.
           </p>
           <Button asChild className="mt-2">
-            <Link href={getServiceVersionsPath(projectRef)}>Upgrade Postgres</Link>
+            <Link {...splitInternalUrl(getServiceVersionsPath(projectRef))}>Upgrade Postgres</Link>
           </Button>
         </>
       ),

@@ -1,7 +1,6 @@
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { useParams } from 'common'
 import { EyeIcon, EyeOffIcon, RefreshCwIcon, SearchIcon, TerminalIcon, XIcon } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState, type RefObject } from 'react'
 import {
   Button,
@@ -30,6 +29,7 @@ import { ShortcutTooltip } from '@/components/ui/ShortcutTooltip'
 import { useLoadBalancersQuery } from '@/data/read-replicas/load-balancers-query'
 import { useRoutePattern } from '@/hooks/misc/useRoutePattern'
 import { IS_PLATFORM } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 import { onSearchInputEscape } from '@/lib/keyboard'
 import { SHORTCUT_IDS } from '@/state/shortcuts/registry'
 import { useShortcut } from '@/state/shortcuts/useShortcut'
@@ -281,7 +281,7 @@ export const PreviewFilterPanel = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <Button asChild className="px-1.5" icon={<TerminalIcon />}>
-                <Link href={queryUrl} />
+                <Link {...splitInternalUrl(queryUrl)} />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
@@ -301,7 +301,7 @@ export const PreviewFilterPanel = ({
         </div>
       ) : (
         <Button asChild onClick={onExploreClick}>
-          <Link href={queryUrl}>Explore via query</Link>
+          <Link {...splitInternalUrl(queryUrl)}>Explore via query</Link>
         </Button>
       )}
     </div>

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@tanstack/react-router'
 import { Badge, TableCell, TableHead, TableRow } from 'ui'
 
 import { IntegrationLogo } from '../Integration/IntegrationLogo'
@@ -11,6 +11,7 @@ import {
 } from './Marketplace.constants'
 import type { IntegrationDefinition } from '@/components/interfaces/Integrations/Landing/Integrations.constants'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 interface MarketplaceListRowProps {
   integration: IntegrationDefinition
@@ -33,7 +34,10 @@ export const MarketplaceListRow = ({ integration, isInstalled }: MarketplaceList
       </TableCell>
 
       <TableCell>
-        <Link href={href} className="block w-full rounded-md hover:underline focus-ring">
+        <Link
+          {...splitInternalUrl(href)}
+          className="block w-full rounded-md hover:underline focus-ring"
+        >
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <div className="relative z-10 text-sm font-medium @lg:text-sm after:absolute after:-inset-y-2 after:left-0 after:right-[calc(100%+6px)] after:content-['']">
               {integration.name}

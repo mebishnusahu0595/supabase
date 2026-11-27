@@ -1,5 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query'
-import Link from 'next/link'
+import { Link } from '@tanstack/react-router'
 import {
   MetricCard,
   MetricCardContent,
@@ -18,6 +18,7 @@ import {
   type InfraMonitoringMultiData,
 } from '@/data/analytics/infra-monitoring-query'
 import type { MaxConnectionsData, MaxConnectionsError } from '@/data/database/max-connections-query'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const METRICS = {
   connections: {
@@ -106,7 +107,7 @@ export const DatabaseInfrastructureMetric = ({
   }
 
   return (
-    <Link href={href} className="block group">
+    <Link {...splitInternalUrl(href)} className="block group">
       <MetricCard isLoading={isLoading}>
         <MetricCardHeader linkTooltip="Go to database report">
           <MetricCardLabel tooltip={tooltip}>{label}</MetricCardLabel>

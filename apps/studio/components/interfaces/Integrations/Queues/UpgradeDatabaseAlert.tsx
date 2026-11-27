@@ -1,9 +1,10 @@
-import Link from 'next/link'
+import { Link } from '@tanstack/react-router'
 import { Button } from 'ui'
 import { Admonition } from 'ui-patterns/Admonition'
 
 import { getServiceVersionsPath } from '@/components/interfaces/Settings/General/ServiceVersions/ServiceVersions.utils'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 interface UpgradeDatabaseAlertProps {
   minimumVersion?: string
@@ -25,7 +26,7 @@ export const UpgradeDatabaseAlert = ({ minimumVersion = '15.6' }: UpgradeDatabas
         </p>
       </div>
       <Button variant="primary" color="primary" className="w-fit">
-        <Link href={getServiceVersionsPath(project?.ref)}>Upgrade database</Link>
+        <Link {...splitInternalUrl(getServiceVersionsPath(project?.ref))}>Upgrade database</Link>
       </Button>
     </Admonition>
   )

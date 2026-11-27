@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import {
   ActivityIcon,
   AlertTriangleIcon,
@@ -15,7 +16,6 @@ import {
   UnlockIcon,
   UserIcon,
 } from 'lucide-react'
-import Link from 'next/link'
 import { Badge, Button } from 'ui'
 
 import { asGraphqlExposureLint, GraphqlExposureLintCTA } from './GraphqlExposureLintCTA'
@@ -23,6 +23,7 @@ import { LINTER_LEVELS, LintInfo } from '@/components/interfaces/Linter/Linter.c
 import { getServiceVersionsPath } from '@/components/interfaces/Settings/General/ServiceVersions/ServiceVersions.utils'
 import { Lint, LINT_TYPES } from '@/data/lint/lint-query'
 import { DOCS_URL } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export const lintInfoMap: LintInfo[] = [
   {
@@ -534,7 +535,7 @@ export const LintCTA = ({
 
   return (
     <Button asChild>
-      <Link href={link} rel="noreferrer" className="no-underline">
+      <Link {...splitInternalUrl(link)} rel="noreferrer" className="no-underline">
         {linkText}
       </Link>
     </Button>

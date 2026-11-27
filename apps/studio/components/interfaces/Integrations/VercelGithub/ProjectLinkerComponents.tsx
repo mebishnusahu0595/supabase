@@ -1,6 +1,6 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
 import { CheckIcon, ChevronDownIcon, PlusIcon } from 'lucide-react'
-import Link from 'next/link'
 import { HTMLAttributes } from 'react'
 import {
   Badge,
@@ -25,6 +25,7 @@ import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { useSelectedOrganizationQuery } from '@/hooks/misc/useSelectedOrganization'
 import { BASE_PATH } from '@/lib/constants'
 import { openInstallGitHubIntegrationWindow } from '@/lib/github'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export const Panel = ({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) => {
   return (
@@ -281,7 +282,7 @@ export const ActionButtons = ({
           className={variant === 'default' ? 'self-end' : undefined}
           loading={isLoading}
         >
-          <Link href={newProjectURL}>Create project</Link>
+          <Link {...splitInternalUrl(newProjectURL)}>Create project</Link>
         </Button>
       ) : (
         <Button

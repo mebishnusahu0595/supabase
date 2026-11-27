@@ -1,11 +1,12 @@
+import { Link } from '@tanstack/react-router'
 import { SettingsIcon, Trash2Icon, TriangleAlertIcon } from 'lucide-react'
-import Link from 'next/link'
 import { Badge, Button } from 'ui'
 import { Admonition } from 'ui-patterns/Admonition'
 
 import { type ResourceGroup } from './MarketplaceIntegrationSettingsTab.types'
 import { type ConnectedResource } from '@/components/interfaces/Integrations/Landing/Landing.utils'
 import { ButtonTooltip } from '@/components/ui/ButtonTooltip'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export const ResourceGroupSection = ({
   group,
@@ -51,7 +52,7 @@ export const ResourceGroupSection = ({
         group.manageAction && (
           <div className="max-w-2xl">
             <Button asChild icon={<SettingsIcon />}>
-              <Link href={group.manageAction.href}>{group.manageAction.label}</Link>
+              <Link {...splitInternalUrl(group.manageAction.href)}>{group.manageAction.label}</Link>
             </Button>
           </div>
         )
@@ -75,7 +76,9 @@ export const ResourceGroupSection = ({
               <div className="flex shrink-0 items-center gap-x-2">
                 {group.manageAction && (
                   <Button asChild icon={<SettingsIcon />}>
-                    <Link href={group.manageAction.href}>{group.manageAction.label}</Link>
+                    <Link {...splitInternalUrl(group.manageAction.href)}>
+                      {group.manageAction.label}
+                    </Link>
                   </Button>
                 )}
                 <RemoveResourceButton

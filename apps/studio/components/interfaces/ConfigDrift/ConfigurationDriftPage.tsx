@@ -1,6 +1,6 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
 import { ArrowRightIcon, CheckCircle2Icon, FileWarningIcon, PlusIcon } from 'lucide-react'
-import Link from 'next/link'
 import { Button, Card, GithubIcon, Skeleton } from 'ui'
 import { Admonition } from 'ui-patterns/Admonition'
 import { CollapsibleCardSection } from 'ui-patterns/CollapsibleCardSection'
@@ -16,6 +16,7 @@ import {
 import { AlertError } from '@/components/ui/AlertError'
 import { NoPermission } from '@/components/ui/NoPermission'
 import { useSelectedGitHubConfigDrift } from '@/hooks/misc/useGitHubConfigDrift'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export function ConfigurationDriftPageSkeleton() {
   return (
@@ -127,7 +128,7 @@ function ConfigurationDriftItem({
           className="w-full shrink-0 sm:w-auto"
           icon={<ArrowRightIcon className="h-3.5 w-3.5" />}
         >
-          <Link href={row.settingHref}>Open setting</Link>
+          <Link {...splitInternalUrl(row.settingHref)}>Open setting</Link>
         </Button>
       </div>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -297,7 +298,7 @@ export function ConfigurationDriftPage() {
           </p>
         }
       >
-        <Link href={`/project/${projectRef}/settings/integrations`}>
+        <Link to="/project/$ref/settings/integrations" params={{ ref: projectRef ?? '_' }}>
           <Button size="tiny" variant="primary" icon={<PlusIcon size={14} />}>
             Connect a GitHub repo
           </Button>

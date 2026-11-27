@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
-import Link from 'next/link'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle, Button } from 'ui'
 
@@ -11,6 +11,7 @@ import { useDatabaseExtensionEnableMutation } from '@/data/database-extensions/d
 import { useDatabaseExtensionsQuery } from '@/data/database-extensions/database-extensions-query'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
 import { DOCS_URL } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 export const IndexAdvisorDisabledState = () => {
   const { ref } = useParams()
@@ -78,7 +79,9 @@ export const IndexAdvisorDisabledState = () => {
         <div className="flex items-center gap-x-2">
           {indexAdvisor === undefined ? (
             <Button asChild>
-              <Link href={getServiceVersionsPath(ref)}>Upgrade Postgres version</Link>
+              <Link {...splitInternalUrl(getServiceVersionsPath(ref))}>
+                Upgrade Postgres version
+              </Link>
             </Button>
           ) : (
             <Button

@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
-import Link from 'next/link'
 import { Button } from 'ui'
 import { Admonition } from 'ui-patterns/Admonition'
 import { PageContainer } from 'ui-patterns/PageContainer'
@@ -13,6 +13,7 @@ import { WrapperTable } from './WrapperTable'
 import { getServiceVersionsPath } from '@/components/interfaces/Settings/General/ServiceVersions/ServiceVersions.utils'
 import { useDatabaseExtensionsQuery } from '@/data/database-extensions/database-extensions-query'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const WrapperOverviewContent = () => {
   return (
@@ -64,11 +65,11 @@ const AddNewWrapperCTA = () => {
         </div>
         <Button asChild className="w-min mt-3">
           <Link
-            href={
+            {...splitInternalUrl(
               databaseNeedsUpgrading
                 ? getServiceVersionsPath(project?.ref)
                 : `/project/${project?.ref}/database/extensions?filter=wrappers`
-            }
+            )}
           >
             {databaseNeedsUpgrading ? 'Upgrade database' : 'View wrappers extension'}
           </Link>

@@ -1,6 +1,6 @@
+import { Link } from '@tanstack/react-router'
 import { useFlag, useParams } from 'common'
 import { ChevronRightIcon } from 'lucide-react'
-import Link from 'next/link'
 import { GenericSkeletonLoader } from 'ui-patterns/ShimmeringLoader'
 
 import {
@@ -17,6 +17,7 @@ import { DocsButton } from '@/components/ui/DocsButton'
 import type { IssueSeverity } from '@/data/issues/issue.types'
 import { useProjectIssues } from '@/data/issues/useProjectIssues'
 import { DOCS_URL } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const countBy = <T extends string>(values: T[]) =>
   values.reduce<Record<string, number>>((counts, value) => {
@@ -84,7 +85,7 @@ export const IssuesOverview = () => {
                   return (
                     <li key={category}>
                       <Link
-                        href={href}
+                        {...splitInternalUrl(href)}
                         className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground-light hover:bg-muted hover:text-foreground"
                       >
                         <Icon size={14} className="shrink-0 text-foreground-lighter" />
@@ -118,7 +119,7 @@ const StatCard = ({
   severity?: IssueSeverity
 }) => (
   <Link
-    href={href}
+    {...splitInternalUrl(href)}
     className="flex flex-col gap-1 rounded-md border bg-card px-4 py-3 hover:border-strong"
   >
     <span className="flex items-center gap-1.5 text-xs text-foreground-lighter">

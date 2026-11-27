@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { ChevronRightIcon, HelpCircleIcon } from 'lucide-react'
-import Link from 'next/link'
 import {
   Button,
   Card,
@@ -17,6 +17,7 @@ import { LogsBarChart } from 'ui-patterns/LogsBarChart'
 import type { LogsBarChartDatum } from '../ProjectHome/ProjectUsage.metrics'
 import type { UnifiedLogType } from '../UnifiedLogs/UnifiedLogs.utils'
 import { getHealthStatus, type ServiceKey } from './ObservabilityOverview.utils'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 type ServiceConfig = {
   key: ServiceKey
@@ -116,7 +117,7 @@ const ServiceCell = ({
           />
           <h3 className="text-foreground-light font-mono uppercase text-xs truncate m-0">
             <Link
-              href={reportUrl}
+              {...splitInternalUrl(reportUrl)}
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-foreground-light focus-visible:after:ring-offset-2 focus-visible:after:rounded-sm"
             >
               {service.name}
@@ -162,7 +163,7 @@ const ServiceCell = ({
                 aria-label={`Go to ${service.name} report`}
                 asChild
               >
-                <Link href={reportUrl}>
+                <Link {...splitInternalUrl(reportUrl)}>
                   <ChevronRightIcon size={14} strokeWidth={1.5} />
                 </Link>
               </Button>

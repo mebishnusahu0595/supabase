@@ -1,6 +1,6 @@
+import { Link } from '@tanstack/react-router'
 import { IS_PLATFORM, useParams } from 'common'
 import { CheckIcon, PlusIcon } from 'lucide-react'
-import Link from 'next/link'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -14,6 +14,7 @@ import { useReadReplicasQuery } from '@/data/read-replicas/replicas-query'
 import { formatDatabaseID, formatDatabaseRegion } from '@/data/read-replicas/replicas.utils'
 import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { useIsHighAvailability } from '@/hooks/misc/useSelectedProject'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 /** The label a database row/summary shows: the primary, or a replica by region + id. */
 function databaseLabel(identifier: string, region: string, projectRef: string | undefined) {
@@ -74,7 +75,7 @@ export const DatabaseParametersSubMenu = ({
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild className="gap-x-2">
-              <Link href={newReplicaURL}>
+              <Link {...splitInternalUrl(newReplicaURL)}>
                 <PlusIcon size={14} strokeWidth={1.5} />
                 Create a new read replica
               </Link>

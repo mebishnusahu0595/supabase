@@ -1,7 +1,9 @@
+import { Link } from '@tanstack/react-router'
 import { MoreHorizontalIcon } from 'lucide-react'
-import Link from 'next/link'
 import { type MouseEventHandler } from 'react'
 import { Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from 'ui'
+
+import { splitInternalUrl } from '@/lib/internal-url'
 
 type Props = {
   label: string
@@ -23,7 +25,7 @@ export function LogsSidebarItem({ label, icon, dropdownItems, href, isActive, on
     >
       <Link
         onClick={onClick}
-        href={href}
+        {...splitInternalUrl(href)}
         className={'h-7 flex-1 text-sm px-4 flex items-center gap-2 truncate'}
       >
         {icon && <span>{icon}</span>}

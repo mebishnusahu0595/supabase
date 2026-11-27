@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
-import Link from 'next/link'
 import { useState } from 'react'
 import { Button, Card, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'ui'
 
@@ -7,6 +7,7 @@ import { LintCTA } from '../Linter/Linter.utils'
 import { Markdown } from '../Markdown'
 import { formatIssueResource, sortAffected } from './Issues.utils'
 import type { Issue, IssueAffectedResource } from '@/data/issues/issue.types'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const COLLAPSED_ROW_COUNT = 5
 
@@ -19,7 +20,7 @@ const AffectedResourceFix = ({ affected }: { affected: IssueAffectedResource }) 
   if (affected.action) {
     return (
       <Button asChild variant="default">
-        <Link href={affected.action.href}>{affected.action.label}</Link>
+        <Link {...splitInternalUrl(affected.action.href)}>{affected.action.label}</Link>
       </Button>
     )
   }

@@ -1,12 +1,13 @@
+import { Link } from '@tanstack/react-router'
 import { useParams } from 'common'
 import { ArrowUpRightIcon, BookOpenIcon, LayoutGridIcon, PlusSquareIcon } from 'lucide-react'
-import Link from 'next/link'
 import { cn } from 'ui'
 import { ShimmeringLoader } from 'ui-patterns/ShimmeringLoader'
 
 import { useInstalledIntegrations } from '@/components/interfaces/Integrations/Landing/useInstalledIntegrations'
 import { useRoutePattern } from '@/hooks/misc/useRoutePattern'
 import { DOCS_URL } from '@/lib/constants'
+import { splitInternalUrl } from '@/lib/internal-url'
 
 const sectionLabelCls =
   'px-3 pt-4 pb-1.5 font-mono text-xs uppercase tracking-wider text-foreground-lighter'
@@ -22,7 +23,7 @@ interface SidebarLinkProps {
 
 const SidebarLink = ({ href, active, icon, label, count, className }: SidebarLinkProps) => (
   <Link
-    href={href}
+    {...splitInternalUrl(href)}
     className={cn(
       'flex items-center justify-between rounded px-3 py-1 text-sm',
       'text-foreground-light hover:bg-surface-200 hover:text-foreground',
@@ -88,7 +89,8 @@ export const MarketplaceProductMenu = () => {
             return (
               <Link
                 key={integration.id}
-                href={`${baseHref}/${integration.id}/overview`}
+                to="/project/$ref/integrations/$id/$pageId"
+                params={{ ref: ref ?? '_', id: integration.id, pageId: 'overview' }}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'flex items-center gap-2 rounded px-3 py-1 text-sm',
