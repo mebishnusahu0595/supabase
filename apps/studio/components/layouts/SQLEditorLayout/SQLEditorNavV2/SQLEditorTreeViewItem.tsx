@@ -1,5 +1,5 @@
 import { keepPreviousData } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { IS_PLATFORM } from 'common'
 import { useParams } from 'common/hooks/useParams'
 import {
@@ -14,7 +14,6 @@ import {
   ShareIcon,
   TrashIcon,
 } from 'lucide-react'
-import Link from 'next/link'
 import { ComponentProps, useEffect } from 'react'
 import {
   Button,
@@ -361,7 +360,8 @@ export const SQLEditorTreeViewItem = ({
                 <Link
                   target="_self"
                   rel="noreferrer"
-                  href={`/project/${projectRef}/sql/${element.id}`}
+                  to="/project/$ref/sql/$id"
+                  params={{ ref: projectRef ?? '_', id: String(element.id) }}
                 >
                   <ExternalLinkIcon size={14} />
                   Open in new tab
